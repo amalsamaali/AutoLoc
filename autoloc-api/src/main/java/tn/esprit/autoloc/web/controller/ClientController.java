@@ -21,10 +21,6 @@ import java.util.List;
 public class ClientController {
     private final IClientService clientService;
 
-    // ---------------------------------------------------------------------
-    // Endpoints exposes via DTO (le controller ne manipule QUE des DTO)
-    // ---------------------------------------------------------------------
-
     @Operation(description = "créer un client à partir d'un DTO")
     @PostMapping
     public ResponseEntity<ClientResponseDto> ajouterClient(@Valid @RequestBody ClientRequestDto dto) {
@@ -37,10 +33,6 @@ public class ClientController {
     public ResponseEntity<ClientResponseDto> getClientById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(clientService.getClientById(id));
     }
-
-    // ---------------------------------------------------------------------
-    // Endpoints existants (conservés, exposant l'entité)
-    // ---------------------------------------------------------------------
 
     @Operation(description = "créer un client")
     @PostMapping("/create")

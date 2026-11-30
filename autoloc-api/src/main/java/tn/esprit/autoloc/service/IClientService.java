@@ -14,9 +14,7 @@ public interface IClientService {
     Client update(Long id, Client entite);
     void deleteById(Long id);
 
-    /** Cree un client a partir d'un DTO et renvoie sa representation DTO. */
     ClientResponseDto ajouterClient(ClientRequestDto dto);
 
-    /** Recupere un client par son id (exception 404 si introuvable) au format DTO. */
     ClientResponseDto getClientById(Long id);
 }

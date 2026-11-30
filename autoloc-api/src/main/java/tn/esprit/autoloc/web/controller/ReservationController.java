@@ -3,12 +3,14 @@ package tn.esprit.autoloc.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.dto.ReservationResponseDto;
 import tn.esprit.autoloc.entity.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Gestion Reservation")
@@ -30,6 +32,14 @@ public class ReservationController {
     public ResponseEntity<List<ReservationResponseDto>> getReservationsByClient(
             @PathVariable("idClient") Long idClient) {
         return ResponseEntity.ok(reservationService.getReservationsByClient(idClient));
+    }
+
+    @Operation(summary = "Partie V - Reservations dont la date de debut est posterieure a une date",
+            description = "findByDateDebutAfter(LocalDate date)")
+    @GetMapping("/debut-apres")
+    public ResponseEntity<List<ReservationResponseDto>> getReservationsDebutApres(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return ResponseEntity.ok(reservationService.getReservationsDebutApres(date));
     }
 
 

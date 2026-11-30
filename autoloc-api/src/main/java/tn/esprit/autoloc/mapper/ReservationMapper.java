@@ -6,10 +6,6 @@ import org.mapstruct.Mapping;
 import tn.esprit.autoloc.dto.ReservationResponseDto;
 import tn.esprit.autoloc.entity.Reservation;
 
-/**
- * Mapper MapStruct pour l'entite Reservation.
- * Aplatit les relations client et vehicule dans le DTO de sortie.
- */
 @Mapper(componentModel = "spring")
 public interface ReservationMapper {
 

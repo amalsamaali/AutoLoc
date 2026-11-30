@@ -9,6 +9,7 @@ import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -72,11 +73,17 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     @Transactional(readOnly = true)
     public List<ReservationResponseDto> getReservationsByClient(Long idClient) {
-        // Le client doit exister, sinon 404
         if (!clientRepository.existsById(idClient)) {
             throw new ResourceNotFoundException("Client", idClient);
         }
         return reservationMapper.toResponseDtoList(
                 reservationRepository.findByClient_IdClient(idClient));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> getReservationsDebutApres(LocalDate date) {
+        return reservationMapper.toResponseDtoList(
+                reservationRepository.findByDateDebutAfter(date));
     }
 }

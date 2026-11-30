@@ -46,7 +46,6 @@ public class ContratServiceImpl implements IContratService {
         existant.setMontantTotal(entite.getMontantTotal());
         existant.setValide(entite.isValide());
         existant.setReservation(entite.getReservation());
-        // On ne touche pas à la collection de paiements ici selon les instructions
         return contratRepository.save(existant);
     }
 

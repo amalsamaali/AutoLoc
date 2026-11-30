@@ -28,15 +28,12 @@ public class Client {
     @Column(nullable = false, length = 50)
     private String prenom;
 
-    // Facultatif depuis l'exposition DTO (le ClientRequestDto ne l'impose pas)
     @Column(unique = true, length = 100)
     private String email;
 
-    // Facultatif : non imposé par le ClientRequestDto
     @Column(length = 20)
     private String telephone;
 
-    // Facultatif : non porte par le ClientRequestDto
     @Column(unique = true, length = 30)
     private String numPermis;
 

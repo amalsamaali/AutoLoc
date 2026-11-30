@@ -15,10 +15,6 @@ import tn.esprit.autoloc.entity.Vehicule;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Tests unitaires (sans contexte Spring) des mappers MapStruct.
- * Verifie notamment que les DTO exposes ne contiennent pas de champs/objets interdits.
- */
 class MapperTest {
 
     private final ObjectMapper objectMapper = JsonMapper.builder()
@@ -90,7 +86,6 @@ class MapperTest {
         assertThat(json).contains("\"vehiculeModele\":\"Clio\"");
         assertThat(json).contains("\"vehiculeImmatriculation\":\"TN-123-AB\"");
 
-        // Aucun objet imbrique client / vehicule
         assertThat(json).doesNotContain("\"client\":");
         assertThat(json).doesNotContain("\"vehicule\":");
     }

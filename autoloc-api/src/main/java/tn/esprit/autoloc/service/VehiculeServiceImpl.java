@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.entity.Agence;
 import tn.esprit.autoloc.entity.Equipement;
+import tn.esprit.autoloc.entity.StatutVehicule;
 import tn.esprit.autoloc.entity.Vehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
@@ -92,8 +93,37 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Transactional
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
         Vehicule vehicule = findById(idVehicule);
-        // Utilisation de removeIf avec equals pour comparer les IDs (plus robuste que remove(Object))
         vehicule.getEquipements().removeIf(e -> e.getIdEquipement().equals(idEquipement));
         return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMarqueContaining(String chaine) {
+        return vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut) {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(statut);
     }
 }

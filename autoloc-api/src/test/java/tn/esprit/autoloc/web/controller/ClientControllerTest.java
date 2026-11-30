@@ -22,9 +22,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Tests MVC du ClientController via MockMvc "standalone" (aucun contexte Spring / aucune base).
- */
 class ClientControllerTest {
 
     private IClientService clientService;
