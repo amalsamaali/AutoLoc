@@ -63,4 +63,16 @@ public class VehiculeController {
     public Vehicule desaffecterEquipement(@PathVariable("idVehicule") Long idVehicule, @PathVariable("idEquipement") Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
     }
+
+    @Operation(description = "afficher les véhicules appartenant à une agence donnée")
+    @GetMapping("/agence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable("idAgence") Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @Operation(description = "compter le nombre de véhicules de chaque agence")
+    @GetMapping("/count-by-agence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
+    }
 }

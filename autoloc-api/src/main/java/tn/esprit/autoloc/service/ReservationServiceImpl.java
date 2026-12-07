@@ -72,12 +72,11 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ReservationResponseDto> getReservationsByClient(Long idClient) {
+    public List<Reservation> getReservationsByClient(Long idClient) {
         if (!clientRepository.existsById(idClient)) {
             throw new ResourceNotFoundException("Client", idClient);
         }
-        return reservationMapper.toResponseDtoList(
-                reservationRepository.findByClient_IdClient(idClient));
+        return reservationRepository.findByClient_IdClient(idClient);
     }
 
     @Override
@@ -85,5 +84,11 @@ public class ReservationServiceImpl implements IReservationService {
     public List<ReservationResponseDto> getReservationsDebutApres(LocalDate date) {
         return reservationMapper.toResponseDtoList(
                 reservationRepository.findByDateDebutAfter(date));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepository.countReservationsByClient();
     }
 }

@@ -27,11 +27,17 @@ public class ReservationController {
         return ResponseEntity.ok(reservationService.getAllReservations());
     }
 
-    @Operation(description = "récupérer les réservations d'un client (DTO plat)")
+    @Operation(description = "récupérer les réservations effectuées par un client")
     @GetMapping("/client/{idClient}")
-    public ResponseEntity<List<ReservationResponseDto>> getReservationsByClient(
+    public ResponseEntity<List<Reservation>> getReservationsByClient(
             @PathVariable("idClient") Long idClient) {
         return ResponseEntity.ok(reservationService.getReservationsByClient(idClient));
+    }
+
+    @Operation(description = "compter le nombre de réservations effectuées par chaque client")
+    @GetMapping("/count-by-client")
+    public ResponseEntity<List<Object[]>> countReservationsByClient() {
+        return ResponseEntity.ok(reservationService.countReservationsByClient());
     }
 
     @Operation(summary = "Partie V - Reservations dont la date de debut est posterieure a une date",

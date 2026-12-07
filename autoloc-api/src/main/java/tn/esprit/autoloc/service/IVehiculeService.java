@@ -20,4 +20,8 @@ public interface IVehiculeService {
     List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
     List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
+    List<Object[]> countVehiculesByAgence();
 }

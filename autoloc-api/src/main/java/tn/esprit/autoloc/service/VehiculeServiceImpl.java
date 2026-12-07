@@ -126,4 +126,19 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut) {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(statut);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        if (!agenceRepository.existsById(idAgence)) {
+            throw new ResourceNotFoundException("Agence", idAgence);
+        }
+        return vehiculeRepository.findByAgence_IdAgence(idAgence);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
 }
